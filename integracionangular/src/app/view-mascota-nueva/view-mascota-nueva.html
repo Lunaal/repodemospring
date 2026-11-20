@@ -1,0 +1,83 @@
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h4 class="mb-0">Registrar nueva mascota</h4>
+    </div>
+    <div class="card-body">
+      <form #mascotaForm="ngForm" (ngSubmit)="guardar()">
+        <div class="row">
+          
+          <!-- Nombre -->
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Nombre de la mascota</label>
+            <input type="text" class="form-control" name="nombre" 
+                   [(ngModel)]="mascota.nombre" #nombre="ngModel" required
+                   placeholder="Ingrese nombre de la mascota">
+            @if (nombre.invalid && nombre.touched) {
+              <small class="text-danger">El nombre es obligatorio.</small>
+            }
+          </div>
+
+          <!-- Especie -->
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Especie</label>
+            <select class="form-select" name="especie" 
+                    [(ngModel)]="mascota.especie" #especie="ngModel" required>
+              <option value="" disabled selected>Seleccione una especie</option>
+              <option value="Perro">Perro</option>
+              <option value="Gato">Gato</option>
+              <option value="Ave">Ave</option>
+              <option value="Otro">Otro</option>
+            </select>
+            @if (especie.invalid && especie.touched) {
+              <small class="text-danger">Seleccione una especie.</small>
+            }
+          </div>
+
+          <!-- Raza -->
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Raza</label>
+            <input type="text" class="form-control" name="raza" 
+                   [(ngModel)]="mascota.raza" #raza="ngModel" required
+                   placeholder="Ej. Labrador, Siames, Mestizo">
+            @if (raza.invalid && raza.touched) {
+              <small class="text-danger">La raza es obligatoria.</small>
+            }
+          </div>
+
+          <!-- Edad -->
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Edad (años)</label>
+            <input type="number" class="form-control" name="edad" 
+                   [(ngModel)]="mascota.edad" #edad="ngModel" required min="0" step="1"
+                   placeholder="0">
+            @if (edad.invalid && edad.touched) {
+              <small class="text-danger">Ingrese una edad válida.</small>
+            }
+          </div>
+
+          <!-- Observaciones -->
+          <div class="col-12 mb-3">
+            <label class="form-label">Observaciones / Notas médicas</label>
+            <textarea class="form-control" rows="3" name="observaciones" 
+                      [(ngModel)]="mascota.observaciones"
+                      placeholder="Alergias, vacunas, comportamiento..."></textarea>
+          </div>
+
+        </div>
+
+        <hr>
+
+        <!-- Botones -->
+        <div class="d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-secondary" (click)="limpiar()">
+            Limpiar
+          </button>
+          <button type="submit" class="btn btn-primary" [disabled]="mascotaForm.invalid">
+            Guardar mascota
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
